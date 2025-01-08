@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="Talent" load_steps=7 format=3 uid="uid://d0m0wurvc2gk6"]
+
+[ext_resource type="Script" path="res://scripts/Resource/Effects.gd" id="1_x7761"]
+[ext_resource type="Script" path="res://scripts/Resource/Attribute.gd" id="2_ya5am"]
+[ext_resource type="Texture2D" uid="uid://dqiimq5kkyoda" path="res://texture/skill/2-Acrobatic-Move.png" id="3_tsiju"]
+[ext_resource type="Script" path="res://scripts/Resource/Talent.gd" id="4_rl0cj"]
+[ext_resource type="Resource" uid="uid://6k22g81d8mog" path="res://db/talents/brave/storm_04.tres" id="5_06hqh"]
+
+[sub_resource type="Resource" id="Resource_7eem2"]
+script = ExtResource("2_ya5am")
+attribute = "atk"
+value = 25
+effect_type = 1
+buff_type = 0
+
+[resource]
+script = ExtResource("4_rl0cj")
+id = "storm_05"
+name = "突刺"
+useType = 0
+strength = 25
+description = "疾跑时按下攻击键可触发突刺攻击，造成[color=#c895e9](atk)%[/color]的额外伤害。"
+type = 0
+icon = ExtResource("3_tsiju")
+max_level = 1
+effects = Array[ExtResource("1_x7761")]([SubResource("Resource_7eem2")])
+prerequisites = Array[ExtResource("4_rl0cj")]([ExtResource("5_06hqh")])
+position = Vector2(0, 0)
+branches = []
+bindKye = ""

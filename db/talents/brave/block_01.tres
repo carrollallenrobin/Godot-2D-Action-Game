@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="Talent" load_steps=7 format=3 uid="uid://0cxonkkvd5td"]
+
+[ext_resource type="Script" path="res://scripts/Resource/Effects.gd" id="1_bip1k"]
+[ext_resource type="Script" path="res://scripts/Resource/Attribute.gd" id="2_6uoc4"]
+[ext_resource type="Script" path="res://scripts/Resource/Talent.gd" id="2_yyx25"]
+[ext_resource type="Texture2D" uid="uid://bkhg1pc4s0e1n" path="res://texture/skill/40-Holy.png" id="3_k3upt"]
+[ext_resource type="Resource" uid="uid://cowij3yrpfg2j" path="res://db/talents/brave/storm_01.tres" id="5_c6mod"]
+
+[sub_resource type="Resource" id="Resource_5h7d2"]
+script = ExtResource("2_6uoc4")
+attribute = "max_hp"
+value = 100
+effect_type = 0
+buff_type = 0
+
+[resource]
+script = ExtResource("2_yyx25")
+id = "block_01"
+name = "守护"
+useType = 0
+strength = 0
+description = "【防御系】天赋，提高最大生命值[color=#c895e9](max_hp)[/color]点。"
+type = 1
+icon = ExtResource("3_k3upt")
+max_level = 5
+effects = Array[ExtResource("1_bip1k")]([SubResource("Resource_5h7d2")])
+prerequisites = Array[ExtResource("2_yyx25")]([ExtResource("5_c6mod")])
+position = Vector2(0, 0)
+branches = []
+bindKye = ""

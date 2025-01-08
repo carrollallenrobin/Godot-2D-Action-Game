@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="Talent" load_steps=7 format=3 uid="uid://0m51f52xe3t4"]
+
+[ext_resource type="Script" path="res://scripts/Resource/Effects.gd" id="1_8lis2"]
+[ext_resource type="Script" path="res://scripts/Resource/Attribute.gd" id="2_m7x88"]
+[ext_resource type="Texture2D" uid="uid://b7oxqdiy0kdmt" path="res://texture/skill/33-Flash.png" id="3_gwucm"]
+[ext_resource type="Script" path="res://scripts/Resource/Talent.gd" id="4_x4jrn"]
+[ext_resource type="Resource" uid="uid://5pblsx4sac8j" path="res://db/talents/brave/buff_01.tres" id="5_y11b5"]
+
+[sub_resource type="Resource" id="Resource_m72vg"]
+script = ExtResource("2_m7x88")
+attribute = "atk"
+value = 2
+effect_type = 1
+buff_type = 0
+
+[resource]
+script = ExtResource("4_x4jrn")
+id = "buff_04"
+name = "回天术"
+useType = 0
+strength = 35
+description = "【Buff】触发后持续提高自身伤害，每秒提升[color=#c895e9](atk)[/color]%，在下一次造成伤害后失效。"
+type = 2
+icon = ExtResource("3_gwucm")
+max_level = 5
+effects = Array[ExtResource("1_8lis2")]([SubResource("Resource_m72vg")])
+prerequisites = Array[ExtResource("4_x4jrn")]([ExtResource("5_y11b5")])
+position = Vector2(0, 0)
+branches = []
+bindKye = "heal"

@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="Talent" load_steps=7 format=3 uid="uid://d2dmm1jwc8d4c"]
+
+[ext_resource type="Script" path="res://scripts/Resource/Effects.gd" id="1_3f5t3"]
+[ext_resource type="Script" path="res://scripts/Resource/Attribute.gd" id="2_wfwq4"]
+[ext_resource type="Texture2D" uid="uid://cdomwy1uhv4nq" path="res://texture/skill/75-Shield-Stun.png" id="3_8l8j8"]
+[ext_resource type="Script" path="res://scripts/Resource/Talent.gd" id="4_2a5u1"]
+[ext_resource type="Resource" uid="uid://dwipxuuolsu4n" path="res://db/talents/brave/block_02.tres" id="5_4kbrg"]
+
+[sub_resource type="Resource" id="Resource_5h7d2"]
+script = ExtResource("2_wfwq4")
+attribute = "max_hp"
+value = 100
+effect_type = 0
+buff_type = 0
+
+[resource]
+script = ExtResource("4_2a5u1")
+id = "block_03"
+name = "铁山靠"
+useType = 0
+strength = 10
+description = "【防御系】天赋，处于格挡状态时，按下方向键可用触发盾牌猛击，可击飞敌人。"
+type = 0
+icon = ExtResource("3_8l8j8")
+max_level = 5
+effects = Array[ExtResource("1_3f5t3")]([SubResource("Resource_5h7d2")])
+prerequisites = Array[ExtResource("4_2a5u1")]([ExtResource("5_4kbrg")])
+position = Vector2(0, 0)
+branches = []
+bindKye = ""

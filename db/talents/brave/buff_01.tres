@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="Talent" load_steps=8 format=3 uid="uid://5pblsx4sac8j"]
+
+[ext_resource type="Script" path="res://scripts/Resource/Effects.gd" id="1_u0vtj"]
+[ext_resource type="Script" path="res://scripts/Resource/Attribute.gd" id="2_d0mbo"]
+[ext_resource type="Texture2D" uid="uid://cwffc3guojvbw" path="res://texture/skill/25-Diligence.png" id="3_jkf0b"]
+[ext_resource type="Script" path="res://scripts/Resource/Talent.gd" id="4_xsmjg"]
+[ext_resource type="Resource" uid="uid://cowij3yrpfg2j" path="res://db/talents/brave/storm_01.tres" id="5_1qies"]
+
+[sub_resource type="Resource" id="Resource_8aqfe"]
+script = ExtResource("2_d0mbo")
+attribute = "max_hp"
+value = 10
+effect_type = 0
+buff_type = 0
+
+[sub_resource type="Resource" id="Resource_jrsup"]
+script = ExtResource("2_d0mbo")
+attribute = "atk"
+value = 5
+effect_type = 0
+buff_type = 0
+
+[resource]
+script = ExtResource("4_xsmjg")
+id = "buff_01"
+name = "全能"
+useType = 0
+strength = 0
+description = "【Buff】永久提高生命值[color=#c895e9](max_hp)[/color]点，攻击力[color=#c895e9](atk)[/color]点"
+type = 1
+icon = ExtResource("3_jkf0b")
+max_level = 1
+effects = Array[ExtResource("1_u0vtj")]([SubResource("Resource_8aqfe"), SubResource("Resource_jrsup")])
+prerequisites = Array[ExtResource("4_xsmjg")]([ExtResource("5_1qies")])
+position = Vector2(0, 0)
+branches = []
+bindKye = ""

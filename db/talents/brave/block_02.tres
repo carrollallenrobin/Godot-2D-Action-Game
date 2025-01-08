@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="Talent" load_steps=7 format=3 uid="uid://dwipxuuolsu4n"]
+
+[ext_resource type="Script" path="res://scripts/Resource/Effects.gd" id="1_gvblw"]
+[ext_resource type="Script" path="res://scripts/Resource/Attribute.gd" id="2_s357w"]
+[ext_resource type="Texture2D" uid="uid://cdomwy1uhv4nq" path="res://texture/skill/75-Shield-Stun.png" id="3_hppjq"]
+[ext_resource type="Script" path="res://scripts/Resource/Talent.gd" id="4_ct5l0"]
+[ext_resource type="Resource" uid="uid://0cxonkkvd5td" path="res://db/talents/brave/block_01.tres" id="5_ee5w2"]
+
+[sub_resource type="Resource" id="Resource_5h7d2"]
+script = ExtResource("2_s357w")
+attribute = "max_hp"
+value = 100
+effect_type = 0
+buff_type = 0
+
+[resource]
+script = ExtResource("4_ct5l0")
+id = "block_02"
+name = "格挡"
+useType = 0
+strength = 0
+description = "【防御系】天赋，获得格挡技能。"
+type = 2
+icon = ExtResource("3_hppjq")
+max_level = 5
+effects = Array[ExtResource("1_gvblw")]([SubResource("Resource_5h7d2")])
+prerequisites = Array[ExtResource("4_ct5l0")]([ExtResource("5_ee5w2")])
+position = Vector2(0, 0)
+branches = []
+bindKye = "block"
