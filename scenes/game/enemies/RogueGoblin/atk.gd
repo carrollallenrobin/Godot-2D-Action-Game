@@ -32,7 +32,7 @@ func check_hit(combo_count):
 	var damage = combo_count * 10  # 假设每段伤害递增
 	var hit_body = player.checkAtk()
 	if hit_body && hit_body is Player:
-		hit_body.take_damage(damage,player)
+		hit_body.take_hit(HitData.new(damage,player))
 		Game.knockback(player,hit_body,20)
 
 func exit():

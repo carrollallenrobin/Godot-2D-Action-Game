@@ -88,7 +88,7 @@ func damageEnemies():
 		PlayerData.useAnger(5)
 	for enemy in enemies:
 		EffectUtils.addSwordEffect(enemy.global_position)
-		enemy.take_damage(PlayerData.getDamage())
+		enemy.take_hit(HitData.new(PlayerData.getDamage(),player))
 		Game.knockback(player,enemy,50)
 
 func playAudios(anim_name,is_hit,combo_count):

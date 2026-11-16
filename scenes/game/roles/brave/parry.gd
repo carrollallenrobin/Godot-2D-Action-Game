@@ -28,7 +28,7 @@ func frame_changed():
 			playAudios('atk_2_hit')
 			for enemy in enemies:
 				EffectUtils.addSwordEffect(enemy.global_position)
-				enemy.take_damage(1)
+				enemy.take_hit(HitData.new(1,player))
 				Game.knockback(player,enemy,150)
 
 func playAudios(anim_name):
@@ -36,29 +36,15 @@ func playAudios(anim_name):
 	Game.time_scale_frame(0.1,0.15)
 	player.playAudios(anim_name)
 
-# 格挡成功
-func doBlock(enemy:Enemy):
-	var dir = ceili(player.global_position.direction_to(enemy.global_position).x)
-	if dir == player.get_facing_direction().x && is_block_atk == false:
-		player.changeShieldHp(-20)
-		if player.shield_hp <= 0:
-			player.playAudios('blockbreak')
-			player.changeAnim("block_break", func finish():
-				if state_machine.current_state == self:
-					exit()
-			)
-			Game.time_scale_frame(0.1,0.2)
-			Game.knockback(enemy,player,100)
-		else:
-			player.playAudios('block')
-			player.changeAnim("block_suc", func finish():
-				if state_machine.current_state == self:
-					player.changeAnim("block_ing")
-			)
-			Game.time_scale_frame(0.1,0.3)
-		#Game.scale_frame(0.08,0.3)
-	else:
-		state_machine.change_state("Hit")
+# 弹反成功：反击攻击者（原先写在 Player.take_damage 里）
+# 注意：状态机下目前没有 Parry / ParryAtk 节点，这段逻辑暂时不会被触发
+func handle_hit(hit: HitData) -> bool:
+	Game.time_scale_frame(0.5,0.05)
+	state_machine.change_state("ParryAtk")
+	if hit.attacker.has_method("take_hit"):
+		hit.attacker.take_hit(HitData.new(10,player))
+	Game.knockback(player,hit.attacker,120,-25)
+	return true
 
 func exit():
 	if player.anim_player.frame_changed.is_connected(self.frame_changed):

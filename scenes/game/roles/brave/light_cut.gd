@@ -84,7 +84,7 @@ func frame_changed():
 					is_freeze = true
 				for enemy in enemies:
 					EffectUtils.addSwordEffect(enemy.global_position)
-					enemy.take_damage(get_tick_damage())
+					enemy.take_hit(HitData.new(get_tick_damage(),player))
 					Game.knockback(player,enemy,25)
 					player.playAudios('atk_1_hit')
 		if player.anim_player.frame == 3:

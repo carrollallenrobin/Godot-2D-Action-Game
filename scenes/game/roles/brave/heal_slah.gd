@@ -30,7 +30,7 @@ func frame_changed():
 			Game.scale_frame(0.1,0.1)
 			for enemy in enemies:
 				EffectUtils.addSwordEffect(enemy.global_position)
-				enemy.take_damage(get_tick_damage())
+				enemy.take_hit(HitData.new(get_tick_damage(),player))
 				Game.knockback(player,enemy,210,-120)
 				player.playAudios("atk_2_hit")
 

@@ -30,6 +30,11 @@ func enter(params = {}):
 
 	# 禁用冷却
 	cooldown_timer = dash_cooldown
+	# 冲刺期间无敌
+	player.is_invincible = true
+
+func exit():
+	player.is_invincible = false
 
 func update(delta):
 	player.velocity.x = lerp(player.velocity.x, dash_direction.x * player.speed * 2, 0.5)

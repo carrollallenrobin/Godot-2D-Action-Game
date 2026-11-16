@@ -21,7 +21,7 @@ func frame_changed():
 				playAudios('atk_3_hit')
 				for enemy in enemies:
 					EffectUtils.addSwordEffect(enemy.global_position)
-					enemy.take_damage(1)
+					enemy.take_hit(HitData.new(1,player))
 					Game.knockback(player,enemy,150)
 		if player.anim_player.frame == 7:
 			player.velocity.x = 0

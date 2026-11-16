@@ -86,7 +86,7 @@ func frame_changed():
 			playAudios('atk_2_hit')
 			for enemy in enemies:
 				EffectUtils.addSwordEffect(enemy.global_position)
-				enemy.take_damage(1)
+				enemy.take_hit(HitData.new(1,player))
 				Game.knockback(player,enemy,150)
 
 func playAudios(anim_name):
@@ -95,32 +95,35 @@ func playAudios(anim_name):
 	Game.time_scale_frame(0.1,0.15)
 	player.playAudios(anim_name)
 
+# 受到攻击：攻击来自正面（或正上方）且不在盾牌猛击中时格挡成功，返回 true
+# 返回 false 时由 Player.take_hit 按普通受击处理（进入受击并扣血）
+func handle_hit(hit: HitData) -> bool:
+	if is_block_atk:
+		return false
+	var side = hit.side_of(player)
+	if side != 0 and side != int(player.get_facing_direction().x):
+		return false
+	doBlock(hit.attacker)
+	return true
+
 # 格挡成功
-func doBlock(enemy:Enemy):
-	var dir = ceili(player.global_position.direction_to(enemy.global_position).x)
-	#print(player.get_facing_direction().x)
-	
-	if dir == player.get_facing_direction().x && is_block_atk == false:
-		player.changeShieldHp(-20)
-		if player.shield_hp <= 0:
-			player.playAudios('blockbreak')
-			player.changeAnim("block_break", func finish():
-				if state_machine.current_state == self:
-					exit()
-			)
-			#Game.freeze_frame(0.1)
-			Game.time_scale_frame(0.2,0.1)
-			Game.knockback(enemy,player,100)
-		else:
-			player.playAudios('block')
-			player.changeAnim("block_suc", func finish():
-				if state_machine.current_state == self:
-					player.changeAnim("block_ing")
-			)
-			Game.time_scale_frame(0.1,0.2)
-		#Game.scale_frame(0.08,0.3)
+func doBlock(attacker: Node2D):
+	player.changeShieldHp(-20)
+	if player.shield_hp <= 0:
+		player.playAudios('blockbreak')
+		player.changeAnim("block_break", func finish():
+			if state_machine.current_state == self:
+				exit()
+		)
+		Game.time_scale_frame(0.2,0.1)
+		Game.knockback(attacker,player,100)
 	else:
-		state_machine.change_state("Hit")
+		player.playAudios('block')
+		player.changeAnim("block_suc", func finish():
+			if state_machine.current_state == self:
+				player.changeAnim("block_ing")
+		)
+		Game.time_scale_frame(0.1,0.2)
 
 func exit():
 	if player.anim_player.frame_changed.is_connected(self.frame_changed):

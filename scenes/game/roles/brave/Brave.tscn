@@ -1,4 +1,4 @@
-[gd_scene load_steps=431 format=3 uid="uid://nmh3cj01pgrt"]
+[gd_scene load_steps=432 format=3 uid="uid://nmh3cj01pgrt"]
 
 [ext_resource type="Script" path="res://scenes/game/roles/brave/brave.gd" id="1_6j0f5"]
 [ext_resource type="Shader" path="res://scenes/shader/Hit.gdshader" id="2_nyna6"]
@@ -370,6 +370,7 @@
 [ext_resource type="Script" path="res://scenes/game/roles/brave/death.gd" id="339_3mu5k"]
 [ext_resource type="AudioStream" uid="uid://dt2nrwueosmi1" path="res://audio/sword/Slash/Sword Slash Metallic Medium 03.wav" id="340_rfljq"]
 [ext_resource type="AudioStream" uid="uid://ckuy01l8njowf" path="res://audio/sword/Slash/Sword Slash Double 02.wav" id="341_mrq55"]
+[ext_resource type="Script" path="res://scripts/Combat/hurtbox.gd" id="342_hurtbox"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_qao5i"]
 resource_local_to_scene = true
@@ -1994,7 +1995,7 @@ frame_progress = 1.0
 visible = false
 position = Vector2(21, -14)
 collision_layer = 0
-collision_mask = 4
+collision_mask = 32
 monitorable = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Body/AtkChecks/atk_1"]
@@ -2006,7 +2007,7 @@ shape = SubResource("CapsuleShape2D_6uyuw")
 visible = false
 position = Vector2(21, -14)
 collision_layer = 0
-collision_mask = 4
+collision_mask = 32
 monitorable = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Body/AtkChecks/atk_2"]
@@ -2017,7 +2018,7 @@ shape = SubResource("CapsuleShape2D_sc5q8")
 visible = false
 position = Vector2(21, -14)
 collision_layer = 0
-collision_mask = 4
+collision_mask = 32
 monitorable = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Body/AtkChecks/atk_3"]
@@ -2029,7 +2030,7 @@ shape = SubResource("CapsuleShape2D_7adko")
 visible = false
 position = Vector2(21, -14)
 collision_layer = 0
-collision_mask = 4
+collision_mask = 32
 monitorable = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Body/AtkChecks/guarded_atk"]
@@ -2041,7 +2042,7 @@ shape = SubResource("CapsuleShape2D_si6xn")
 visible = false
 position = Vector2(21, -14)
 collision_layer = 0
-collision_mask = 4
+collision_mask = 32
 monitorable = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Body/AtkChecks/block_atk"]
@@ -2052,7 +2053,7 @@ shape = SubResource("CapsuleShape2D_6be08")
 visible = false
 position = Vector2(21, -14)
 collision_layer = 0
-collision_mask = 4
+collision_mask = 32
 monitorable = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Body/AtkChecks/sprint_atk"]
@@ -2064,7 +2065,7 @@ shape = SubResource("CapsuleShape2D_ycnj7")
 visible = false
 position = Vector2(21, -14)
 collision_layer = 0
-collision_mask = 4
+collision_mask = 32
 monitorable = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Body/AtkChecks/heal_slash"]
@@ -2076,7 +2077,7 @@ shape = SubResource("CapsuleShape2D_kfyu6")
 visible = false
 position = Vector2(21, -14)
 collision_layer = 0
-collision_mask = 4
+collision_mask = 32
 monitorable = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Body/AtkChecks/light_cut"]
@@ -2086,6 +2087,16 @@ shape = SubResource("CapsuleShape2D_mp4j5")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 visible = false
+position = Vector2(0, -21)
+shape = SubResource("CapsuleShape2D_cbf71")
+
+[node name="Hurtbox" type="Area2D" parent="."]
+collision_layer = 16
+collision_mask = 0
+monitoring = false
+script = ExtResource("342_hurtbox")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
 position = Vector2(0, -21)
 shape = SubResource("CapsuleShape2D_cbf71")
 

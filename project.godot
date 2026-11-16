@@ -129,6 +129,8 @@ pointing/emulate_mouse_from_touch=false
 2d_physics/layer_1="地板"
 2d_physics/layer_2="玩家"
 2d_physics/layer_3="怪物"
+2d_physics/layer_5="玩家受击框"
+2d_physics/layer_6="怪物受击框"
 
 [rendering]
 

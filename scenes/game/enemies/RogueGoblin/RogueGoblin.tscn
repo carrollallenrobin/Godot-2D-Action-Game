@@ -1,4 +1,4 @@
-[gd_scene load_steps=79 format=3 uid="uid://b2igpryoxc6ue"]
+[gd_scene load_steps=91 format=3 uid="uid://b2igpryoxc6ue"]
 
 [ext_resource type="PackedScene" uid="uid://cktwv4fg0lq3n" path="res://scenes/game/enemies/Base/enemy.tscn" id="1_78kqx"]
 [ext_resource type="Script" path="res://scenes/game/enemies/RogueGoblin/rogue_goblin.gd" id="2_diwqy"]
@@ -74,6 +74,18 @@
 [ext_resource type="Texture2D" uid="uid://cvdcmpdgcobce" path="res://texture/enemies/RogueGoblin/Attacks/RangedAtk/Full/RangedAtk12.png" id="59_0q8tm"]
 [ext_resource type="Script" path="res://scenes/game/enemies/RogueGoblin/atk.gd" id="59_qhqjn"]
 [ext_resource type="Script" path="res://scenes/game/enemies/RogueGoblin/ranged_atk.gd" id="72_oer1l"]
+[ext_resource type="Texture2D" uid="uid://8ra0g8ehyuud" path="res://texture/enemies/RogueGoblin/Death/Death1.png" id="death_1"]
+[ext_resource type="Texture2D" uid="uid://crntvp35ua8xp" path="res://texture/enemies/RogueGoblin/Death/Death2.png" id="death_2"]
+[ext_resource type="Texture2D" uid="uid://b1lvmjl3hi4ay" path="res://texture/enemies/RogueGoblin/Death/Death3.png" id="death_3"]
+[ext_resource type="Texture2D" uid="uid://sbes4uhd57t8" path="res://texture/enemies/RogueGoblin/Death/Death4.png" id="death_4"]
+[ext_resource type="Texture2D" uid="uid://cey4rojdltq35" path="res://texture/enemies/RogueGoblin/Death/Death5.png" id="death_5"]
+[ext_resource type="Texture2D" uid="uid://bv6ak31epa7nq" path="res://texture/enemies/RogueGoblin/Death/Death6.png" id="death_6"]
+[ext_resource type="Texture2D" uid="uid://g8ud1fcaygp" path="res://texture/enemies/RogueGoblin/Death/Death7.png" id="death_7"]
+[ext_resource type="Texture2D" uid="uid://d1te6dy612e1w" path="res://texture/enemies/RogueGoblin/Death/Death8.png" id="death_8"]
+[ext_resource type="Texture2D" uid="uid://conmpglshg0rk" path="res://texture/enemies/RogueGoblin/Death/Death9.png" id="death_9"]
+[ext_resource type="Texture2D" uid="uid://dtpn4pc2b8urp" path="res://texture/enemies/RogueGoblin/Death/Death10.png" id="death_10"]
+[ext_resource type="Texture2D" uid="uid://bjvgvv0435vkg" path="res://texture/enemies/RogueGoblin/Death/Death11.png" id="death_11"]
+[ext_resource type="Texture2D" uid="uid://b1jvlfgja3gfp" path="res://texture/enemies/RogueGoblin/Death/Death12.png" id="death_12"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_fntht"]
 radius = 9.5
@@ -309,6 +321,47 @@ animations = [{
 "loop": true,
 "name": &"run",
 "speed": 14.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("death_1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("death_2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("death_3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("death_4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("death_5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("death_6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("death_7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("death_8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("death_9")
+}, {
+"duration": 1.0,
+"texture": ExtResource("death_10")
+}, {
+"duration": 1.0,
+"texture": ExtResource("death_11")
+}, {
+"duration": 1.0,
+"texture": ExtResource("death_12")
+}],
+"loop": false,
+"name": &"death",
+"speed": 12.0
 }]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_04lbx"]
@@ -330,13 +383,17 @@ animation = &"atk_1"
 
 [node name="AtkArea" parent="Body" index="1"]
 collision_layer = 0
-collision_mask = 2
+collision_mask = 16
 
 [node name="CollisionShape2D" parent="Body/AtkArea" index="0"]
 position = Vector2(0, -17)
 rotation = 1.5708
 shape = SubResource("CapsuleShape2D_04lbx")
 debug_color = Color(0.935181, 1.94448e-05, 0.637471, 0.42)
+
+[node name="CollisionShape2D" parent="Hurtbox" index="0"]
+position = Vector2(-1.5, -17.5)
+shape = SubResource("CapsuleShape2D_fntht")
 
 [node name="Idle" type="Node" parent="EnemyStateMachine" index="0"]
 script = ExtResource("20_wafbf")
@@ -357,5 +414,5 @@ script = ExtResource("23_v6a7e")
 wait_time = 0.5
 autostart = true
 
-[connection signal="body_entered" from="Body/AtkArea" to="." method="_on_atk_area_body_entered"]
+[connection signal="area_entered" from="Body/AtkArea" to="." method="_on_atk_area_area_entered"]
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

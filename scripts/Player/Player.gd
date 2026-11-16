@@ -9,6 +9,7 @@ class_name Player
 @onready var audios = $Audios
 
 var is_knocked_back = false # 是否处于击退状态
+var is_invincible = false # 是否无敌（冲刺等状态开启），无敌时不受伤害和击退
 @export var friction = 100  # 击退摩擦力
 const GRAVITY = 600  # 重力
 # 当前朝向，1 表示向右，-1 表示向左
@@ -44,7 +45,7 @@ func _process(delta: float) -> void:
 
 # 处理击退
 func apply_knockback(knockback_force: Vector2, duration: float):
-	if state_machine.current_state.name == 'Dash':
+	if is_invincible:
 		return
 	is_knocked_back = true
 	velocity += knockback_force  # 添加击退速度
@@ -54,23 +55,19 @@ func apply_knockback(knockback_force: Vector2, duration: float):
 	is_knocked_back = false  # 结束击退状态
 	velocity = Vector2.ZERO  # 停止击退速度
 
-func take_damage(damage,enemy:Enemy):
-	if state_machine.current_state.name == 'Parry':
-		Game.time_scale_frame(0.5,0.05)
-		state_machine.change_state("ParryAtk")
-		enemy.take_damage(10)
-		Game.knockback(self,enemy,120,-25)
+# 受到攻击
+# 当前状态如果实现了 handle_hit(hit) 并返回 true（格挡、弹反等），由状态自己处理，不再扣血
+func take_hit(hit: HitData):
+	if is_invincible:
+		Game.time_scale_frame(0.2,0.3) # 闪避成功的慢放
 		return
-	if state_machine.current_state.name == 'Dash':
-		Game.time_scale_frame(0.2,0.3)
+	var state = state_machine.current_state
+	if state.has_method("handle_hit") and state.handle_hit(hit):
 		return
-	if state_machine.current_state.name == 'Block':
-		state_machine.current_state.doBlock(enemy)
-	else:
-		state_machine.change_state("Hit")
-		var last_damage = roundi(damage * (1 - PlayerData.player_def / 100.0))
-		PlayerData.useHp(-last_damage)
-		MessageBox.alert("受到伤害-%s" %last_damage)
+	state_machine.change_state("Hit")
+	var last_damage = roundi(hit.damage * (1 - PlayerData.player_def / 100.0))
+	PlayerData.useHp(-last_damage)
+	MessageBox.alert("受到伤害-%s" %last_damage)
 
 # 修改动画
 func changeAnim(_name,callable = null):
@@ -105,13 +102,12 @@ func playAudios(_name:String):
 func get_facing_direction():
 	return Vector2(sign(body.global_transform.x.x), 0)  # 根据角色缩放方向判断
 
-# 检测当前范围目标
+# 检测攻击范围内的敌人（通过敌人的受击框）
 func checkHit(_name) -> Array:
 	var enemies = []
-	#var damage = combo_count * 10  # 假设每段伤害递增
 	var attack_range = getAtkChecksArea(_name)
 	if attack_range:
-		for body in attack_range.get_overlapping_bodies():
-			if body.is_in_group("Enemy"):
-				enemies.append(body)
+		for area in attack_range.get_overlapping_areas():
+			if area is Hurtbox and area.target.is_in_group("Enemy") and not enemies.has(area.target):
+				enemies.append(area.target)
 	return enemies

@@ -21,6 +21,9 @@ func add_state(state_name: String, state: EnemyState):
 
 # 切换状态
 func change_state(state_name: String, params = {}):
+	# 死亡后忽略其他状态切换（动画回调、AI 计时器等）
+	if player.is_dead and state_name != "Death":
+		return
 	if current_state:
 		current_state.exit()
 	current_state = states.get(state_name)
